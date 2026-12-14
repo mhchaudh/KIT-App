@@ -1,37 +1,25 @@
-<img src="doc/KitLogo.PNG" alt="KIT App logo" width="100">
+<p align="center"><img src="doc/KitLogo.PNG" alt="KIT App logo" width="90"></p>
+<h1 align="center">KIT App</h1>
+<p align="center">A native Android app for keeping track of personal belongings.</p>
+<p align="center"><a href="https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu"><strong>Try the Android demo</strong></a></p>
 
-# KIT App
-
-A native Android inventory manager for keeping track of personal items.
-
-[Try the Android demo](https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu) · `Java` `Firebase` `CameraX` `ML Kit`
+<p align="center"><img src="https://raw.githubusercontent.com/mhchaudh/Portfolio-2/main/public/kit.png" alt="KIT App preview" width="85%"></p>
 
 ## Features
 
-- User-specific item inventories with real-time Firestore synchronization.
-- Barcode recognition using CameraX and Google ML Kit.
-- Automated item entry, cached barcode lookups and camera-based documentation.
-- Multi-criteria filtering for finding items.
+- Personal inventories with real-time Firestore synchronization.
+- Barcode scanning and automatic item entry.
+- Camera-based item documentation and cached barcode lookups.
+- Inventory search and filtering.
 
-<img src="doc/UI_Mockup.png" alt="Original KIT App interface mockups" width="800">
+Built by a team of six using Java, Android, Firebase, CameraX and Google ML Kit. The original interface mockups and design documents are in [doc/](doc/).
 
 ## Development
 
-Built in a six-person team. My work included camera integration, barcode recognition and inventory entry.
-
-| Layer | Tools |
-| --- | --- |
-| Mobile | Java, Android SDK, Android Studio |
-| Data and authentication | Cloud Firestore, Firebase Authentication |
-| Camera and scanning | CameraX, Google ML Kit |
-| Testing | JUnit, Espresso |
-
-## Run locally
-
 1. Clone the repository and open it in Android Studio.
-2. Create a Firebase project and register the Android package `com.example.kit`.
-3. Add your `google-services.json` file under `app/`.
-4. Enable Authentication and Firestore, and configure access rules for your test project.
-5. Sync Gradle and run on an emulator or Android device (API 28 or later).
+2. Create a Firebase project with the Android package `com.example.kit`.
+3. Place `google-services.json` in `app/`.
+4. Enable Firebase Authentication and Firestore and configure access rules.
+5. Sync Gradle and run on an emulator or device with Android API 28 or later.
 
-[Source](app/) · [Design documentation](doc/) · [License](LICENSE)
+[Source](app/) · [License](LICENSE)
