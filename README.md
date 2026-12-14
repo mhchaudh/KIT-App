@@ -1,31 +1,37 @@
+<img src="doc/KitLogo.PNG" alt="KIT App logo" width="100">
+
 # KIT App
 
-KIT App is an Android application for storing, categorizing, and tracking personal items. It uses Firebase for authentication, cloud storage, and real-time data synchronization, allowing users to securely manage their items from a simple mobile interface.
+A native Android inventory manager for keeping track of personal items.
 
-## Tech Stack
+[Try the Android demo](https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu) · `Java` `Firebase` `CameraX` `ML Kit`
 
-* Java
-* Android Studio
-* Firebase
-* Firebase Authentication
-* Firebase Cloud Storage
+## Features
 
-## Run Locally
+- User-specific item inventories with real-time Firestore synchronization.
+- Barcode recognition using CameraX and Google ML Kit.
+- Automated item entry, cached barcode lookups and camera-based documentation.
+- Multi-criteria filtering for finding items.
 
-Clone the repository and open the project in Android Studio.
+<img src="doc/UI_Mockup.png" alt="Original KIT App interface mockups" width="800">
 
-Connect the project to Firebase and add your `google-services.json` file to the `app/` directory:
+## Development
 
-```text id="0t1k88"
-KIT-App/
-└── app/
-    └── google-services.json
-```
+Built in a six-person team. My work included camera integration, barcode recognition and inventory entry.
 
-Make sure the required Firebase services, including Authentication and Cloud Storage, are enabled for your Firebase project.
+| Layer | Tools |
+| --- | --- |
+| Mobile | Java, Android SDK, Android Studio |
+| Data and authentication | Cloud Firestore, Firebase Authentication |
+| Camera and scanning | CameraX, Google ML Kit |
+| Testing | JUnit, Espresso |
 
-Sync the Gradle dependencies, then run the application using an Android emulator or a connected Android device.
+## Run locally
 
-## Live Site
+1. Clone the repository and open it in Android Studio.
+2. Create a Firebase project and register the Android package `com.example.kit`.
+3. Add your `google-services.json` file under `app/`.
+4. Enable Authentication and Firestore, and configure access rules for your test project.
+5. Sync Gradle and run on an emulator or Android device (API 28 or later).
 
-Live site: [https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu](https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu)
+[Source](app/) · [Design documentation](doc/) · [License](LICENSE)
