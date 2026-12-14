@@ -1,25 +1,31 @@
-<p align="center"><img src="doc/KitLogo.PNG" alt="KIT App logo" width="90"></p>
-<h1 align="center">KIT App</h1>
-<p align="center">A native Android app for keeping track of personal belongings.</p>
-<p align="center"><a href="https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu"><strong>Try the Android demo</strong></a></p>
+# KIT App
 
-<p align="center"><img src="https://raw.githubusercontent.com/mhchaudh/Portfolio-2/main/public/kit.png" alt="KIT App preview" width="85%"></p>
+KIT App is an Android application for storing, categorizing, and tracking personal items. It uses Firebase for authentication, cloud storage, and real-time data synchronization, allowing users to securely manage their items from a simple mobile interface.
 
-## Features
+## Tech Stack
 
-- Personal inventories with real-time Firestore synchronization.
-- Barcode scanning and automatic item entry.
-- Camera-based item documentation and cached barcode lookups.
-- Inventory search and filtering.
+* Java
+* Android Studio
+* Firebase
+* Firebase Authentication
+* Firebase Cloud Storage
 
-Built by a team of six using Java, Android, Firebase, CameraX and Google ML Kit. The original interface mockups and design documents are in [doc/](doc/).
+## Run Locally
 
-## Development
+Clone the repository and open the project in Android Studio.
 
-1. Clone the repository and open it in Android Studio.
-2. Create a Firebase project with the Android package `com.example.kit`.
-3. Place `google-services.json` in `app/`.
-4. Enable Firebase Authentication and Firestore and configure access rules.
-5. Sync Gradle and run on an emulator or device with Android API 28 or later.
+Connect the project to Firebase and add your `google-services.json` file to the `app/` directory:
 
-[Source](app/) · [License](LICENSE)
+```text id="0t1k88"
+KIT-App/
+└── app/
+    └── google-services.json
+```
+
+Make sure the required Firebase services, including Authentication and Cloud Storage, are enabled for your Firebase project.
+
+Sync the Gradle dependencies, then run the application using an Android emulator or a connected Android device.
+
+## Live Site
+
+Live site: [https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu](https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu)
