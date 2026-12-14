@@ -1,31 +1,22 @@
-# KIT App
+# KIT
 
-KIT App is an Android application for storing, categorizing, and tracking personal items. It uses Firebase for authentication, cloud storage, and real-time data synchronization, allowing users to securely manage their items from a simple mobile interface.
+KIT keeps a photo inventory of your belongings on Android. Tag your desk, monitor and chair as **Office**, then filter by that tag to see the total value of your setup.
 
-## Tech Stack
+**[Open emulator](https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu)** &nbsp; · &nbsp; [UI sketches](doc/UI_Mockup.png) &nbsp; · &nbsp; [Tests](app/src/androidTest/java/com/example/kit)
 
-* Java
-* Android Studio
-* Firebase
-* Firebase Authentication
-* Firebase Cloud Storage
+[![KIT showing a household inventory, colour-coded tags, item prices and a total valuation](readme-assets/inventory.webp)](https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu)
 
-## Run Locally
+## Adding an item by barcode
 
-Clone the repository and open the project in Android Studio.
+I worked on barcode capture for our six-person team. [ScannerActivity](app/src/main/java/com/example/kit/ScannerActivity.java) feeds CameraX frames to Google ML Kit. When it finds a barcode, it passes the value back to the [item form](app/src/main/java/com/example/kit/ItemEditFragment.java).
 
-Connect the project to Firebase and add your `google-services.json` file to the `app/` directory:
+If the code matches an entry in the [local catalogue](app/src/main/java/com/example/kit/data/source/BarcodeDataSource.java), KIT fills in the stored details. Otherwise it puts the code in the serial number field so you can enter the rest yourself.
 
-```text id="0t1k88"
-KIT-App/
-└── app/
-    └── google-services.json
-```
+## Try it with a camera
 
-Make sure the required Firebase services, including Authentication and Cloud Storage, are enabled for your Firebase project.
+The browser emulator works for exploring the inventory. To scan a physical item, run the Java app on an Android phone.
 
-Sync the Gradle dependencies, then run the application using an Android emulator or a connected Android device.
-
-## Live Site
-
-Live site: [https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu](https://appetize.io/app/b_slap62sbjl4o4ifhymgyjn3lbu)
+1. Open the repository in Android Studio with JDK 17 and Android SDK 34.
+2. Register `com.example.kit` in your Firebase project. Enable email/password authentication and create a Cloud Firestore database.
+3. Replace `app/google-services.json` in your local checkout with your own Firebase config. Set Firestore rules so each signed-in user can access their own items and tags.
+4. Sync Gradle and run the `app` configuration on Android 9 (API 28) or newer. Grant camera access when prompted.
